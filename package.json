@@ -1,0 +1,38 @@
+{
+  "name": "suno-downloader-pro",
+  "productName": "Suno Downloader Pro",
+  "version": "1.0.0",
+  "description": "Download public Suno songs as MP3 320 / M4A / WAV 24-bit with cover art, video, lyrics and metadata.",
+  "main": "main.js",
+  "author": "Suno Downloader Pro",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dmg --x64 --publish never"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "pro.sunodownloader.app",
+    "productName": "Suno Downloader Pro",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "curl.js", "preload.js", "renderer/**/*", "package.json"],
+    "asarUnpack": ["node_modules/ffmpeg-static/**/*"],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["x64"] }],
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "identity": null,
+      "minimumSystemVersion": "10.15.0"
+    },
+    "dmg": {
+      "title": "Suno Downloader Pro",
+      "artifactName": "SunoDownloaderPro-${version}-x64.dmg"
+    }
+  }
+}

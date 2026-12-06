@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suno Downloader Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="drag"></div>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">♪</div>
+        <div>
+          <h1 data-i18n="title"></h1>
+          <p class="sub" data-i18n="subtitle"></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="ffbadge" class="badge"></span>
+        <button id="langBtn" class="ghost">EN</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <label class="lbl" for="links" data-i18n="linksLabel"></label>
+      <textarea id="links" spellcheck="false" dir="ltr"
+        placeholder="https://suno.com/s/xxxxxxxx&#10;https://suno.com/song/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></textarea>
+      <div class="row">
+        <button id="pasteBtn" class="ghost" data-i18n="paste"></button>
+        <button id="clearBtn" class="ghost" data-i18n="clear"></button>
+        <span class="spacer"></span>
+        <span class="hint" data-i18n="supports"></span>
+        <button id="fetchBtn" class="primary" data-i18n="fetch"></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid">
+        <div>
+          <div class="lbl" data-i18n="formats"></div>
+          <label class="chk"><input type="checkbox" id="f_mp3" /> <span data-i18n="fMp3"></span></label>
+          <label class="chk"><input type="checkbox" id="f_m4a" /> <span data-i18n="fM4a"></span></label>
+          <label class="chk"><input type="checkbox" id="f_wav" /> <span data-i18n="fWav"></span></label>
+        </div>
+        <div>
+          <div class="lbl" data-i18n="extras"></div>
+          <label class="chk"><input type="checkbox" id="o_cover" /> <span data-i18n="oCover"></span></label>
+          <label class="chk"><input type="checkbox" id="o_video" /> <span data-i18n="oVideo"></span></label>
+          <label class="chk"><input type="checkbox" id="o_lyrics" /> <span data-i18n="oLyrics"></span></label>
+          <label class="chk"><input type="checkbox" id="o_json" /> <span data-i18n="oJson"></span></label>
+          <label class="chk"><input type="checkbox" id="o_embed" /> <span data-i18n="oEmbed"></span></label>
+        </div>
+        <div class="folder">
+          <div class="lbl" data-i18n="folder"></div>
+          <div class="pathbox" id="folderPath" dir="ltr"></div>
+          <div class="row">
+            <button id="chooseBtn" class="ghost" data-i18n="choose"></button>
+            <button id="openBtn" class="ghost" data-i18n="openFolder"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card list-card">
+      <div class="row head">
+        <div class="lbl" id="countLbl"></div>
+        <span class="spacer"></span>
+        <button id="selAllBtn" class="ghost small" data-i18n="selAll"></button>
+        <button id="selNoneBtn" class="ghost small" data-i18n="selNone"></button>
+        <button id="removeDoneBtn" class="ghost small" data-i18n="removeDone"></button>
+      </div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty" data-i18n="empty"></div>
+    </section>
+
+    <footer class="bottom">
+      <div class="overall">
+        <div class="bar"><div id="overallBar" class="fill"></div></div>
+        <span id="overallTxt" class="hint"></span>
+      </div>
+      <button id="cancelBtn" class="danger" data-i18n="cancel" hidden></button>
+      <button id="downloadBtn" class="primary big" data-i18n="download"></button>
+    </footer>
+    <p class="tos"><span data-i18n="tos"></span></p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
